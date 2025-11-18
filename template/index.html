@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Interaction</title>
+</head>
+<body>
+    <h1>Customer Data</h1>
+    <ul id="customer-list"></ul>
+
+    <script>
+        // Fetch customer data from the backend
+        fetch('/get-customers')
+            .then(response => response.json())
+            .then(data => {
+                let list = document.getElementById('customer-list');
+                data.forEach(customer => {
+                    let li = document.createElement('li');
+                    li.textContent = `ID: ${customer.customer_id}, Name: ${customer.first_name} ${customer.last_name}, Email: ${customer.email}`;
+                    list.appendChild(li);
+                });
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+</body>
+</html>
